@@ -1,0 +1,312 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --portfolio-ink: #172326;
+  --portfolio-slate: #3f5256;
+  --portfolio-teal: #0f766e;
+  --portfolio-amber: #a4612b;
+  --portfolio-plum: #73506f;
+  --portfolio-paper: #fbfaf6;
+  --portfolio-nav: #fffcf5;
+  --primary: #172326;
+  --primary-foreground: #fbfaf6;
+  --sidebar-primary: #0f766e;
+  --sidebar-primary-foreground: #fbfaf6;
+  --chart-1: #0f766e;
+  --chart-2: #a4612b;
+  --chart-3: #73506f;
+  --chart-4: #3f5256;
+  --chart-5: #c8a56b;
+  --radius: 0.65rem;
+  --background: #fbfaf6;
+  --foreground: #172326;
+  --card: #fffdf8;
+  --card-foreground: #172326;
+  --popover: #fffdf8;
+  --popover-foreground: #172326;
+  --secondary: #f1eee4;
+  --secondary-foreground: #3f5256;
+  --muted: #f1eee4;
+  --muted-foreground: #657579;
+  --accent: #dfeee9;
+  --accent-foreground: #172326;
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: #ded8ca;
+  --input: #d8d2c5;
+  --ring: #0f766e;
+  --sidebar: #fffdf8;
+  --sidebar-foreground: #172326;
+  --sidebar-accent: #dfeee9;
+  --sidebar-accent-foreground: #172326;
+  --sidebar-border: #ded8ca;
+  --sidebar-ring: #0f766e;
+}
+
+.dark {
+  --portfolio-ink: #f3efe6;
+  --portfolio-slate: #cbd6d4;
+  --portfolio-teal: #5bb8ae;
+  --portfolio-amber: #d0a26f;
+  --portfolio-plum: #c8a9c1;
+  --portfolio-paper: #11191b;
+  --portfolio-nav: #121b1d;
+  --primary: #f3efe6;
+  --primary-foreground: #11191b;
+  --sidebar-primary: #5bb8ae;
+  --sidebar-primary-foreground: #11191b;
+  --background: #11191b;
+  --foreground: #f3efe6;
+  --card: #172326;
+  --card-foreground: #f3efe6;
+  --popover: #172326;
+  --popover-foreground: #f3efe6;
+  --secondary: #203033;
+  --secondary-foreground: #cbd6d4;
+  --muted: #203033;
+  --muted-foreground: #9daaa9;
+  --accent: #1f3b39;
+  --accent-foreground: #f3efe6;
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: rgba(243, 239, 230, 0.13);
+  --input: rgba(243, 239, 230, 0.18);
+  --ring: #5bb8ae;
+  --chart-1: #5bb8ae;
+  --chart-2: #d0a26f;
+  --chart-3: #c8a9c1;
+  --chart-4: #cbd6d4;
+  --chart-5: #7f928f;
+  --sidebar: #172326;
+  --sidebar-foreground: #f3efe6;
+  --sidebar-accent: #1f3b39;
+  --sidebar-accent-foreground: #f3efe6;
+  --sidebar-border: rgba(243, 239, 230, 0.13);
+  --sidebar-ring: #5bb8ae;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply scroll-smooth;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  h1 {
+    @apply text-4xl sm:text-5xl font-bold tracking-tight;
+  }
+  h2 {
+    @apply text-3xl sm:text-4xl font-bold tracking-tight;
+  }
+  h3 {
+    @apply text-2xl font-semibold tracking-tight;
+  }
+  h4 {
+    @apply text-xl font-semibold;
+  }
+  p {
+    @apply text-base leading-relaxed;
+  }
+  a {
+    @apply transition-colors;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [type="button"]:not(:disabled),
+  [type="submit"]:not(:disabled),
+  [type="reset"]:not(:disabled),
+  a[href],
+  select:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled) {
+    @apply cursor-pointer;
+  }
+}
+
+@layer components {
+  .container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .flex {
+    min-height: 0;
+    min-width: 0;
+  }
+
+  .section {
+    @apply py-16 sm:py-20 lg:py-24;
+  }
+
+  .section-title {
+    @apply text-3xl sm:text-4xl font-bold tracking-tight mb-12 text-center text-[var(--portfolio-ink)];
+  }
+
+  .badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-muted text-muted-foreground;
+  }
+
+  .badge-accent {
+    @apply bg-accent/10 text-accent;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    @apply transition-all duration-200;
+  }
+
+  button:active:not(:disabled) {
+    @apply transform scale-95;
+  }
+
+  /* Smooth transitions for interactive elements */
+  a {
+    @apply transition-colors duration-200;
+  }
+
+  /* Card hover effects */
+  .hover\:shadow-lg {
+    @apply transition-shadow duration-300;
+  }
+
+  /* Badge styling with subtle transitions */
+  .badge {
+    @apply transition-colors duration-200;
+  }
+
+  /* Input focus states */
+  input:focus,
+  textarea:focus {
+    @apply outline-none ring-2 ring-ring/40 ring-offset-2 ring-offset-background;
+  }
+
+  /* Smooth section transitions */
+  section {
+    @apply transition-colors duration-300;
+  }
+
+  .portfolio-shell {
+    background:
+      linear-gradient(115deg, rgba(15, 118, 110, 0.12), transparent 28%),
+      linear-gradient(245deg, rgba(164, 97, 43, 0.12), transparent 32%),
+      radial-gradient(circle at 74% 16%, rgba(115, 80, 111, 0.12), transparent 28%),
+      linear-gradient(180deg, #fbfaf6 0%, #f4f0e7 55%, #fbfaf6 100%);
+    position: relative;
+  }
+
+  .portfolio-shell::before {
+    background-image:
+      linear-gradient(rgba(23, 35, 38, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(23, 35, 38, 0.035) 1px, transparent 1px);
+    background-size: 44px 44px;
+    content: "";
+    inset: 0;
+    pointer-events: none;
+    position: fixed;
+  }
+
+  .section-band {
+    background: linear-gradient(180deg, rgba(255, 253, 248, 0.58), rgba(241, 238, 228, 0.45));
+    border-bottom: 1px solid rgba(222, 216, 202, 0.62);
+    border-top: 1px solid rgba(222, 216, 202, 0.62);
+  }
+
+  .professional-card {
+    background:
+      linear-gradient(145deg, rgba(255, 253, 248, 0.95), rgba(255, 253, 248, 0.72)),
+      linear-gradient(180deg, rgba(15, 118, 110, 0.055), transparent);
+    border: 1px solid rgba(222, 216, 202, 0.88);
+    box-shadow: 0 22px 65px rgba(23, 35, 38, 0.08);
+    transition: border-color 220ms ease, box-shadow 220ms ease, transform 220ms ease;
+  }
+
+  .professional-card:hover {
+    border-color: rgba(15, 118, 110, 0.32);
+    box-shadow: 0 26px 80px rgba(23, 35, 38, 0.11);
+    transform: translateY(-2px);
+  }
+
+  .hero-panel {
+    background:
+      linear-gradient(145deg, rgba(255, 253, 248, 0.92), rgba(241, 238, 228, 0.72)),
+      linear-gradient(180deg, rgba(15, 118, 110, 0.12), transparent);
+    border: 1px solid rgba(222, 216, 202, 0.95);
+    border-radius: 8px;
+    box-shadow: 0 30px 90px rgba(23, 35, 38, 0.12);
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+  }
+
+  .portfolio-badge {
+    background: rgba(15, 118, 110, 0.1);
+    border: 1px solid rgba(15, 118, 110, 0.14);
+    color: var(--portfolio-slate);
+    font-weight: 600;
+  }
+
+  @media (min-width: 640px) {
+    .container {
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container {
+      padding-left: 2rem;
+      padding-right: 2rem;
+      max-width: 1280px;
+    }
+  }
+}
